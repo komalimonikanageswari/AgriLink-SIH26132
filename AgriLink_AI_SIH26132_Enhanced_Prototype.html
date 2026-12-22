@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriLink AI — SIH26132 | Andhra Pradesh Market Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{
+ --ink:#18344f;--ink2:#284a65;--green:#2f875f;--green2:#e8f5ee;--paper:#f5f7f9;
+ --gold:#d59b31;--gold2:#fbf3df;--red:#b64b47;--red2:#fae9e8;--text:#23313b;
+ --muted:#6a7680;--line:#dbe3e8;--white:#fff;--blue:#eef5fa;--shadow:0 7px 20px rgba(24,52,79,.06)
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--ink);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 7px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mark{width:39px;height:39px;border-radius:11px;background:linear-gradient(135deg,#f2a42e 0 50%,#39a568 50%);display:grid;place-items:center;font-weight:900;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.brand b{font-size:17px}.brand small{display:block;color:#b8cbd9;font-size:10px;margin-top:2px}
+nav{display:flex;flex-direction:column;gap:4px}.navbtn{border:0;background:transparent;color:#d9e6ee;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;display:flex;gap:9px;align-items:center}.navbtn:hover{background:rgba(255,255,255,.08)}.navbtn.active{background:#fff;color:var(--ink);font-weight:800}
+.side-note{margin-top:auto;color:#b8cbd9;font-size:10px;line-height:1.55;padding:10px 7px;border-top:1px solid rgba(255,255,255,.12)}
+main{min-width:0}.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 26px;background:rgba(245,247,249,.94);backdrop-filter:blur(7px);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.topbar h1{margin:2px 0 0;font-size:21px;color:var(--ink)}.chip{padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:10px;font-weight:800;color:var(--ink2)}
+.view{display:none;padding:25px 28px 50px}.view.active{display:block}.section-head{margin-bottom:22px;max-width:900px}.section-head h2{margin:0;color:var(--ink);font-size:24px}.section-head p{margin:7px 0 0;color:var(--muted);line-height:1.55}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.kpi{min-height:105px}.kpi .n{font-size:27px;font-weight:900;color:var(--ink)}.kpi .l{margin-top:4px;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.btn{border:1px solid var(--ink);border-radius:8px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}.btn.primary{background:var(--ink);color:#fff}.btn.green{background:var(--green);color:#fff;border-color:var(--green)}.btn.gold{background:var(--gold2);color:#8d641b;border-color:#e9cd92}
+.field label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;margin-bottom:5px}.field select,.field input{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;color:var(--text);outline:none}.field select:focus,.field input:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(47,135,95,.12)}
+.form5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.form4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}.hero-main{background:linear-gradient(145deg,var(--ink),#285674);color:#fff;border-radius:15px;padding:22px}.hero-main h2{margin:0 0 8px;font-size:29px}.hero-main p{color:#d8e5ee;line-height:1.55;max-width:730px}.hero-main .quote{font-weight:900;font-size:15px;margin:14px 0}.hero-stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.hero-stat .big{font-size:31px;color:var(--green);font-weight:900;margin:8px 0}.muted{color:var(--muted)}.small{font-size:11px}
+.section{display:flex;justify-content:space-between;align-items:end;margin:22px 0 11px}.section h3{margin:0;color:var(--ink);font-size:17px}
+.info{padding:11px 13px;border-radius:9px;background:var(--blue);border:1px solid #d8e8f1;font-size:11px;line-height:1.45}.success{background:var(--green2);border-color:#cde7d7}.warn{background:var(--gold2);border-color:#ead29b}.danger{background:var(--red2);border-color:#ecc8c6}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;font-size:11px}th{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em;background:#f4f7f9}tr:last-child td{border-bottom:0}
+.best td{background:rgba(47,135,95,.08)}.tag{display:inline-block;padding:4px 7px;border-radius:999px;font-size:9px;font-weight:900}.tag.green{background:var(--green2);color:var(--green)}.tag.gold{background:var(--gold2);color:#8d641b}.tag.red{background:var(--red2);color:var(--red)}.tag.blue{background:var(--blue);color:var(--ink2)}
+.market-card{position:relative}.market-rank{position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:900}.price{font-size:24px;font-weight:900;color:var(--ink)}.subrow{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}.bar{height:7px;border-radius:99px;background:#edf0f2;overflow:hidden;margin-top:6px}.bar>span{display:block;height:100%;background:var(--green)}
+.demand-card{display:flex;align-items:center;gap:12px}.donut{width:66px;height:66px;border-radius:50%;background:conic-gradient(var(--green) 0 88%,#edf0f2 88% 100%);display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--ink)}.donut:after{content:"";width:44px;height:44px;border-radius:50%;background:#fff;position:absolute}.donut span{position:relative;z-index:1}
+.flow{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:center}.node{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 5px;text-align:center;font-size:10px;font-weight:800}.arrow{text-align:center;color:#9ca8b1}
+.buyer{display:flex;justify-content:space-between;gap:12px;align-items:center}.buyer-left{display:flex;gap:11px;align-items:center}.company{width:41px;height:41px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-weight:900;color:var(--ink)}.score{font-size:19px;font-weight:900;color:var(--green)}.meter{width:92px;height:7px;background:#eef1f3;border-radius:999px;overflow:hidden}.meter>span{display:block;height:100%;background:var(--green)}
+.chat{height:360px;background:#fafcfd;border:1px solid var(--line);border-radius:11px;padding:13px;overflow:auto}.msg{max-width:82%;padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.5;margin:7px 0}.msg.ai{background:var(--green2)}.msg.user{background:var(--ink);color:#fff;margin-left:auto}.chatbar{display:flex;gap:8px;margin-top:9px}.chatbar input{flex:1;padding:10px 12px;border-radius:999px;border:1px solid var(--line)}
+.districts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.district{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.district b{color:var(--ink);font-size:12px}.district small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}.crop-chip{display:inline-block;padding:3px 6px;border-radius:999px;background:#f1f4f6;margin:3px 3px 0 0;font-size:9px;color:var(--ink2)}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.chart-card h3{margin:0;color:var(--ink);font-size:14px}.chart-card p{margin:4px 0 12px;color:var(--muted);font-size:10px}
+.sources li{margin:6px 0;font-size:11px}.sources a{color:var(--ink2)}
+.txn-kpis .n{font-size:22px}.txn-filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}.txn-filters .field{min-width:170px}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.tag.violet{background:#eee9fb;color:#5b3fa6}
+.txn-detail{display:none;margin-top:18px}.txn-detail.open{display:block}
+.txn-steps{display:flex;gap:0;margin:14px 0}.txn-step{flex:1;text-align:center;position:relative;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.txn-step:before{content:"";display:block;height:5px;background:var(--line);margin-bottom:8px}.txn-step.done:before{background:var(--green)}.txn-step b{display:block;color:var(--ink);font-size:10px;margin-top:3px}
+#toast{display:none;position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:11px 13px;border-radius:9px;font-size:12px;z-index:99}
+@media(max-width:1050px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;flex-direction:row;align-items:center}.side-note{display:none}nav{flex-direction:row;overflow:auto}.navbtn{white-space:nowrap}.navbtn .txt{display:none}.g4,.g3,.g2{grid-template-columns:repeat(2,1fr)}.form5,.form4{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}.districts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.view{padding:18px 12px 42px}.topbar{padding:13px 12px}.g4,.g3,.g2,.form5,.form4,.districts{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+
+.strategy-hero{border:2px solid #cde7d7;background:linear-gradient(135deg,#f6fff9,#eef7ff);border-radius:16px;padding:18px;margin-top:16px}
+.strategy-title{font-size:22px;font-weight:900;color:var(--ink);margin:5px 0}.strategy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.strategy-item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px}.strategy-item .value{font-size:18px;font-weight:900;color:var(--ink)}
+.passport{border:1px solid #cddde7;background:linear-gradient(145deg,#fff,#f6fbff);border-radius:14px;padding:16px}.passport-id{font-family:monospace;font-weight:900;font-size:16px;color:var(--ink)}.passport-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.passport-cell{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px}.passport-cell small{display:block;color:var(--muted);text-transform:uppercase;font-size:8px}.passport-cell b{display:block;margin-top:3px;font-size:11px}
+.score-table td:last-child,.score-table th:last-child{text-align:right}.trust-list{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}.trust-check{background:var(--green2);border:1px solid #cde7d7;border-radius:8px;padding:7px;font-size:10px}.heat{display:inline-flex;align-items:center;gap:5px;font-weight:800}.heat-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.heat-high{background:#2f875f}.heat-med{background:#d59b31}.heat-low{background:#b64b47}
+.fpo-card{border-left:4px solid var(--gold)}.progressline{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.progressline span{padding:7px 9px;border-radius:999px;background:#eef1f3;font-size:9px;font-weight:800}.progressline span.done{background:var(--green2);color:var(--green)}
+.risk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}.risk-box{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;text-align:center}.risk-box b{display:block;font-size:15px;color:var(--ink)}
+.final-decision{margin-top:18px;border:2px solid var(--green);border-radius:16px;padding:18px;background:#fbfffd}.decision-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.decision-card{display:flex;gap:11px;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}.decision-number{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900}.decision-label{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:.06em}.decision-name{font-size:15px;font-weight:900;color:var(--ink);margin-top:4px}.decision-value{font-size:18px;font-weight:900;color:var(--green);margin-top:3px}.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.why-grid p{margin:5px 0 0;font-size:11px;color:var(--muted);line-height:1.45}.decision-why{margin-top:13px}.buyer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.green{color:var(--green)}
+@media(max-width:850px){.strategy-grid,.passport-grid,.risk-grid{grid-template-columns:repeat(2,1fr)}.buyer-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.strategy-grid,.passport-grid,.risk-grid,.decision-grid,.why-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">A</div><div><b>AgriLink AI</b><small>SIH26132 · ASTRANEX</small></div></div>
+  <nav id="nav">
+    <button class="navbtn active" data-view="home"><span>🏠</span><span class="txt">Overview</span></button>
+    <button class="navbtn" data-view="sell"><span>🌾</span><span class="txt">Sell My Crop</span></button>
+    <button class="navbtn" data-view="market"><span>📊</span><span class="txt">Market Intelligence</span></button>
+    <button class="navbtn" data-view="buyer"><span>🤝</span><span class="txt">Buyer Dashboard</span></button>
+    <button class="navbtn" data-view="transactions"><span>💳</span><span class="txt">Transactions</span></button>
+    <button class="navbtn" data-view="fpo"><span>🤝</span><span class="txt">FPO Group Lots</span></button>
+    <button class="navbtn" data-view="protection"><span>🛡️</span><span class="txt">Protection Center</span></button>
+    <button class="navbtn" data-view="advisor"><span>🤖</span><span class="txt">AI Advisor</span></button>
+    <button class="navbtn" data-view="explore"><span>🗺️</span><span class="txt">Explore AP</span></button>
+    <button class="navbtn" data-view="sources"><span>🔎</span><span class="txt">Data Sources</span></button>
+  </nav>
+  <div class="side-note"><b>Transparent demo data</b><br>External snapshots are date-labelled. Buyer demand, trust, risk, logistics and recommendation scores are explainable prototype calculations; production replaces them with validated live feeds and verified integrations.</div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div><div class="eyebrow" id="eyebrow">Overview</div><h1 id="title">Andhra Pradesh Market Console</h1></div>
+  <div class="chip">28 DISTRICTS · 8 CORE CROPS · DEMO + VERIFIED SNAPSHOTS</div>
+</header>
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <div class="section-head"><h2>One dashboard for the selling decision</h2><p>AgriLink AI converts scattered market information into one simple decision: <b>where to sell, when to sell, and to whom to sell</b> for the best expected net realization.</p></div>
+  <div class="hero">
+    <div class="hero-main">
+      <h2>Highest price is not always highest profit.</h2>
+      <p>A farmer can see a higher mandi price and still earn less after transport, market charges and handling. AgriLink AI makes those hidden costs visible before the sale.</p>
+      <div class="quote">WHERE + WHEN + TO WHOM + HOW MUCH + HOW + RISK</div>
+      <button class="btn" onclick="goto('sell')">Try a farmer scenario →</button>
+    </div>
+    <div class="hero-stat">
+      <div class="eyebrow">Demo insight · 29 Aug 2026</div>
+      <div class="big" id="heroInsight">₹2,255/kg</div>
+      <b id="heroCrop">Dry chilli · Guntur</b>
+      <p class="small muted">Current external snapshot used in the demo, before transport/market-cost adjustment.</p>
+    </div>
+  </div>
+
+  <div class="section"><h3>State snapshot</h3><span class="tag blue">AP agriculture + market intelligence</span></div>
+  <div class="grid g4" id="homeKpis"></div>
+
+  <div class="section"><h3>Core crop monitor</h3><span class="small muted">Latest external snapshots collected for prototype display</span></div>
+  <div class="grid g4" id="cropCards"></div>
+
+  <div class="section"><h3>What the platform actually does</h3></div>
+  <div class="card">
+    <div class="flow">
+      <div class="node">Digital Lot<br>Passport</div><div class="arrow">→</div>
+      <div class="node">Market +<br>Buyer Intelligence</div><div class="arrow">→</div>
+      <div class="node">Optimal Sale<br>Strategy</div><div class="arrow">→</div>
+      <div class="node">Offer + Pickup<br>Payment</div><div class="arrow">→</div>
+      <div class="node">Protection +<br>Grievance</div>
+    </div>
+  </div>
+
+  <div class="section"><h3>What judges should notice</h3></div>
+  <div class="grid g3">
+    <div class="card"><b>1. Decision, not just data</b><p class="muted small">We do not stop at price display. We calculate a farmer-specific selling option.</p></div>
+    <div class="card"><b>2. Demand is treated as a signal</b><p class="muted small">Buyer requirements, arrivals, price movement and market activity become one demand signal.</p></div>
+    <div class="card"><b>3. Trust is visible</b><p class="muted small">Source date, buyer verification, quality, offer and transaction status are shown explicitly.</p></div>
+  </div>
+</section>
+
+<!-- SELL -->
+<section class="view" id="view-sell">
+  <div class="section-head"><h2>Sell My Crop</h2><p>Pick your district and crop. The prototype pulls a market scenario, ranks options, explains the sale window, and finds buyer matches. All recommendation costs are labelled as prototype assumptions.</p></div>
+  <div class="card">
+    <div class="form5">
+      <div class="field"><label>District</label><select id="selDistrict"></select></div>
+      <div class="field"><label>Crop</label><select id="selCrop"></select></div>
+      <div class="field"><label>Quantity (kg)</label><input id="selQty" type="number" value="2000" min="10" step="10"></div>
+      <div class="field"><label>Quality</label><select id="selGrade"><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select></div>
+      <div class="field"><label>Ready to sell</label><select id="selWindow"><option>Within 2 days</option><option>Within 4 days</option><option>Within 7 days</option></select></div>
+    </div>
+    <div class="form5" style="margin-top:10px">
+      <div class="field"><label>Why are you selling?</label><select id="selReason"><option value="normal">Normal sale</option><option value="urgent">Need money urgently</option><option value="loan">Loan repayment</option><option value="nostorage">Storage unavailable</option><option value="bestprice">Best price available</option></select></div>
+      <div class="field"><label>Storage available?</label><select id="selStorage"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      <div class="field"><label>Storage cost / kg / day</label><input id="selStorageCost" type="number" value="0.20" min="0" step="0.05"></div>
+      <div class="field"><label>Moisture %</label><input id="selMoisture" type="number" value="8.5" min="0" step="0.1"></div>
+      <div class="field"><label>Minimum acceptable ₹/kg</label><input id="selMinPrice" type="number" value="65" min="0" step="0.5"></div>
+    </div>
+    <div class="info success" style="margin-top:12px">Tip: choose a crop that is actually cultivated in the selected district. The interface shows a district crop hint after you select the district.</div>
+    <div style="display:flex;justify-content:flex-end;margin-top:13px"><button class="btn primary" id="analyzeBtn">Run AgriLink AI</button></div>
+    <div id="sellResults" style="display:none;margin-top:22px">
+      <div class="section"><h3>0. Farmer Sale Passport</h3><span class="tag blue">DIGITAL LOT</span></div>
+      <div id="salePassport" class="passport"></div>
+
+      <div class="section"><h3>AgriLink AI Optimal Sale Strategy</h3><span class="tag green">KILLER FEATURE</span></div>
+      <div id="optimalStrategy" class="strategy-hero"></div>
+      <div class="section"><h3>1. Where should I sell?</h3><span class="tag green" id="bestTag">AI RECOMMENDED</span></div>
+      <div class="tablewrap"><table id="rankTable"></table></div>
+
+      <div class="section"><h3>2. What will I actually realize?</h3></div>
+      <div class="grid g2">
+        <div class="card" id="receipt"></div>
+        <div class="card">
+          <div class="eyebrow">Why this market?</div>
+          <h3 id="bestWhy" style="margin:5px 0;color:var(--ink)"></h3>
+          <div class="small muted" id="bestWhyBody"></div>
+          <div class="section"><h3 style="font-size:14px">Demand signal</h3><span class="tag blue" id="demandTag">—</span></div>
+          <div class="bar"><span id="demandBar" style="width:0%"></span></div>
+        </div>
+      </div>
+
+      <div class="section"><h3>3. Sell now vs wait — risk-adjusted</h3></div>
+      <div id="saleBox"></div>
+
+      <div class="section"><h3>4. To whom should I sell?</h3></div>
+      <div class="buyer-grid" id="sellBuyers"></div>
+      <div class="section"><h3>5. Why this buyer?</h3><span class="tag blue">EXPLAINABLE AI</span></div>
+      <div class="grid g2"><div class="card" id="buyerScoreExplain"></div><div class="card" id="buyerTrustProfile"></div></div>
+      <div class="section"><h3>6. Logistics optimizer + FPO option</h3></div>
+      <div class="grid g2"><div class="card" id="logisticsOptimizer"></div><div class="card fpo-card" id="fpoSuggestion"></div></div>
+<div id="finalDecision" class="final-decision" style="display:none;">
+  <div class="decision-head">
+    <div>
+      <div class="eyebrow">AgriLink AI final suggestion</div>
+      <h3>What should I do with my crop?</h3>
+      <p class="small muted">We choose one market and one buyer together, using the same farmer details you entered.</p>
+    </div>
+    <span class="tag green">TOP RECOMMENDATION</span>
+  </div>
+  <div class="decision-grid">
+    <div class="decision-card market-choice">
+      <div class="decision-number">1</div>
+      <div>
+        <div class="decision-label">WHERE SHOULD I SELL?</div>
+        <div class="decision-name" id="finalMarketName">—</div>
+        <div class="decision-value" id="finalMarketNet">—</div>
+        <div class="small muted">expected amount left per kg</div>
+      </div>
+    </div>
+    <div class="decision-card buyer-choice">
+      <div class="decision-number">2</div>
+      <div>
+        <div class="decision-label">TO WHOM SHOULD I SELL?</div>
+        <div class="decision-name" id="finalBuyerName">—</div>
+        <div class="decision-value" id="finalBuyerOffer">—</div>
+        <div class="small muted" id="finalBuyerMatch">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="decision-why">
+    <div class="decision-label">WHY DID WE CHOOSE THESE?</div>
+    <div class="why-grid">
+      <div><b>Market</b><p id="finalMarketWhy">—</p></div>
+      <div><b>Buyer</b><p id="finalBuyerWhy">—</p></div>
+    </div>
+    <div class="info success" style="margin-top:10px;">
+      <b>Important:</b> AgriLink recommends one best option from the available demo data. The recommendation is not a guaranteed future price or sale outcome.
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET INTELLIGENCE -->
+<section class="view" id="view-market">
+  <div class="section-head"><h2>Market Intelligence</h2><p>See current external snapshots, trend direction, market spread and a derived demand signal. This is the analytical layer behind the recommendation engine.</p></div>
+  <div class="form4">
+    <div class="field"><label>Crop</label><select id="miCrop"></select></div>
+    <div class="field"><label>Farmer district</label><select id="miDistrict"></select></div>
+    <div class="field"><label>Quality</label><select id="miGrade"><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select></div>
+    <div class="field"><label>Quantity (kg)</label><input id="miQty" value="2000" type="number"></div>
+  </div>
+  <div class="section"><h3>Statewide crop signal</h3></div>
+  <div class="grid g4" id="miKpis"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="chart-card"><h3>Market economics</h3><p>Quoted price vs. transport-adjusted prototype net realization.</p><canvas id="netChart" height="220"></canvas></div>
+    <div class="chart-card"><h3>7-day price trend</h3><p>External/historical snapshot series used for the prototype trend indicator.</p><canvas id="trendChart" height="220"></canvas></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="chart-card"><h3>Regional demand signal</h3><p>Derived from price movement, reporting breadth and buyer activity in this prototype.</p><canvas id="demandChart" height="220"></canvas></div>
+    <div class="card" id="miInsight"></div>
+  </div>
+  <div class="section"><h3>Latest verified market observations</h3><span class="small muted">Source dates are shown per row</span></div>
+  <div class="tablewrap"><table id="miTable"></table></div>
+  <div class="section"><h3>Crop momentum board</h3></div>
+  <div class="tablewrap"><table id="momentumTable"></table></div>
+</section>
+
+<!-- BUYER -->
+<section class="view" id="view-buyer">
+  <div class="section-head"><h2>Buyer Dashboard</h2><p>Buyers search by crop, quantity, grade and market. AgriLink AI ranks farmer lots instead of forcing the buyer to search manually.</p></div>
+  <div class="card">
+    <div class="form4">
+      <div class="field"><label>Buyer</label><select id="buyerSelect"></select></div>
+      <div class="field"><label>Required crop</label><select id="buyerCrop"></select></div>
+      <div class="field"><label>Required quantity</label><input id="buyerQty" value="3000" type="number"></div>
+      <div class="field"><label>Required grade</label><select id="buyerGrade"><option>A</option><option>B</option><option>C</option></select></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn primary" id="findLotsBtn">Find Matching Farmer Lots</button></div>
+  </div>
+  <div class="section"><h3 id="buyerProfileTitle">Buyer profile</h3><span class="tag green">Verification layer</span></div>
+  <div class="card" id="buyerProfile"></div>
+  <div class="section"><h3>Matching farmer lots</h3></div>
+  <div class="tablewrap"><table id="lotsTable"></table></div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="view" id="view-transactions">
+  <div class="section-head"><h2>Transactions</h2><p>Every offer, acceptance, pickup and settlement in one deal log — with the full price and logistics breakdown behind each transaction, not just a status label.</p></div>
+
+  <div class="grid g4 txn-kpis" id="txnKpis"></div>
+
+  <div class="section"><h3>Deal log</h3><span class="small muted">Newest first · click a row to see the full breakdown</span></div>
+  <div class="txn-filters">
+    <div class="field"><label>Status</label><select id="txnStatusFilter"><option value="all">All statuses</option><option>Offer Sent</option><option>Accepted</option><option>In Transit</option><option>Payment Pending</option><option>Completed</option></select></div>
+    <div class="field"><label>Crop</label><select id="txnCropFilter"><option value="all">All crops</option></select></div>
+  </div>
+  <div class="tablewrap"><table id="txnTable"></table></div>
+
+  <div class="card txn-detail" id="txnDetail"></div>
+</section>
+
+<!-- FPO GROUP LOTS -->
+<section class="view" id="view-fpo">
+  <div class="section-head"><h2>FPO Group Lots</h2><p>Combine smaller farmer lots to meet buyer volume, standardize quality and reduce transport cost per kg.</p></div>
+  <div class="grid g3" id="fpoKpis"></div>
+  <div class="section"><h3>Active aggregation opportunity</h3><span class="tag gold">DEMO GROUP LOT</span></div>
+  <div class="card fpo-card" id="fpoModule"></div>
+  <div class="section"><h3>Why aggregation matters</h3></div>
+  <div class="grid g3"><div class="card"><b>Better bargaining power</b><p class="small muted">A larger standardized lot can qualify for buyers that individual farmers cannot access.</p></div><div class="card"><b>Lower logistics cost</b><p class="small muted">Shared pickup and transport spreads fixed route cost across more kilograms.</p></div><div class="card"><b>Single digital offer</b><p class="small muted">The buyer receives one consolidated lot while farmer shares remain traceable.</p></div></div>
+</section>
+
+<!-- PROTECTION -->
+<section class="view" id="view-protection">
+  <div class="section-head"><h2>Transaction Protection Center</h2><p>Track the deal from lot creation to payment and give farmers a clear grievance path when quality, delivery or settlement disputes occur.</p></div>
+  <div class="card"><div class="eyebrow">Protected transaction lifecycle</div><div class="progressline" style="margin-top:12px"><span class="done">Lot Created</span><span class="done">Buyer Matched</span><span class="done">Offer Received</span><span class="done">Offer Accepted</span><span class="done">Pickup Scheduled</span><span>Quality Verified</span><span>Delivered</span><span>Payment Initiated</span><span>Payment Received</span><span>Completed</span></div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Payment tracking</h3><div class="subrow"><span>Transaction</span><b>TXN-AL-2026-1042</b></div><div class="subrow"><span>Expected settlement</span><b>2 business days</b></div><div class="subrow"><span>Payment status</span><b class="green">Buyer funds committed</b></div><div class="info success" style="margin-top:10px">Prototype protection state: payment milestone is visible to both farmer and buyer.</div></div><div class="card"><h3 style="margin-top:0">Raise a grievance</h3><div class="field"><label>Issue type</label><select id="grievanceType"><option>Payment delay</option><option>Quality rejection</option><option>Weight mismatch</option><option>Pickup delay</option><option>Other</option></select></div><div class="field" style="margin-top:9px"><label>Description</label><input id="grievanceText" placeholder="Describe the issue"></div><button class="btn primary" style="margin-top:10px" onclick="raiseGrievance()">Create grievance ticket</button><div id="grievanceResult" class="small muted" style="margin-top:9px"></div></div></div>
+</section>
+
+<!-- ADVISOR -->
+<section class="view" id="view-advisor">
+  <div class="section-head"><h2>AI Advisor</h2><p>Use simple questions. The prototype reads crop/district/quantity where available and returns a recommendation using the same decision engine.</p></div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="chat" id="chat"></div>
+      <div class="chatbar"><input id="chatInput" placeholder="Try: Best market for groundnut in Kurnool"><button class="btn primary" id="chatSend">Send</button></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">The AI considers</div>
+      <div class="section"><h3>Price</h3><span class="tag blue">Current snapshot</span></div>
+      <div class="bar"><span style="width:90%"></span></div>
+      <div class="section"><h3>Demand signal</h3><span class="tag green">Buyer + market activity</span></div>
+      <div class="bar"><span style="width:86%"></span></div>
+      <div class="section"><h3>Logistics</h3><span class="tag gold">Distance + route cost</span></div>
+      <div class="bar"><span style="width:79%"></span></div>
+      <div class="section"><h3>Timing</h3><span class="tag blue">Trend + perishability</span></div>
+      <div class="bar"><span style="width:83%"></span></div>
+      <div class="info warn" style="margin-top:15px"><b>Important:</b> A production model must show source timestamp, confidence and uncertainty. No forecast should be presented as guaranteed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="view" id="view-explore">
+  <div class="section-head"><h2>Explore Andhra Pradesh</h2><p>District explorer with current 28-district structure and major crop signals. District crop lists are concise prototype groupings, not exhaustive crop inventories.</p></div>
+  <div class="form4" style="margin-bottom:16px">
+    <div class="field"><label>Search district</label><input id="districtSearch" placeholder="e.g. Kurnool, Guntur, Chittoor"></div>
+    <div class="field"><label>Region</label><select id="regionFilter"><option value="all">All regions</option><option>North Coastal</option><option>Central Coastal</option><option>South Coastal</option><option>Rayalaseema</option></select></div>
+  </div>
+  <div class="districts" id="districtGrid"></div>
+  <div class="info" style="margin-top:14px">Current administrative note: official AP district sites show 28 districts after the 31 Dec 2025 reorganisation, including newly established Polavaram and Markapuram districts. This prototype therefore uses 28 rather than the older 26-district structure.</div>
+</section>
+
+<!-- SOURCES -->
+<section class="view" id="view-sources">
+  <div class="section-head"><h2>Data Sources & Transparency</h2><p>These sources support the crop catalogue, current market snapshots and the system design. The prototype deliberately distinguishes verified external observations from prototype-derived scores.</p></div>
+  <div class="grid g2">
+    <div class="card sources">
+      <h3 style="margin-top:0">Government / primary sources</h3>
+      <ul>
+        <li><b>e-NAM</b> — national electronic agricultural market platform; price/arrival/quality/trading context. <a href="https://enam.gov.in/" target="_blank">enam.gov.in</a></li>
+        <li><b>AGMARKNET</b> — daily agricultural market price/arrival network; official open-data source. <a href="https://www.agmarknet.gov.in/" target="_blank">agmarknet.gov.in</a></li>
+        <li><b>Open Government Data (data.gov.in)</b> — current daily market price dataset, updated 24 Aug 2026 in the catalog used here. <a href="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi" target="_blank">data.gov.in</a></li>
+        <li><b>Andhra Pradesh Agriculture Department</b> — crop/agriculture catalogue including oilseeds, commercial crops, fruits, vegetables, spices and food grains. <a href="https://www.apagrisnet.gov.in/panchangam.php" target="_blank">apagrisnet.gov.in</a></li>
+        <li><b>AP district portals</b> — district crop and administrative information.</li>
+      </ul>
+    </div>
+    <div class="card sources">
+      <h3 style="margin-top:0">Latest external snapshots embedded in this prototype</h3>
+      <ul>
+        <li><b>Groundnut</b> — ₹7,236/qtl state average on 27 Aug 2026; Kurnool APMC at ₹8,599/qtl in the reported record.</li>
+        <li><b>Cotton</b> — ₹8,147/qtl state average on 27 Aug 2026.</li>
+        <li><b>Paddy (Common)</b> — ₹2,467/qtl state average on 28 Aug 2026; example East Godavari / Guntur records included.</li>
+        <li><b>Maize</b> — ₹2,605/qtl average across 30 APMCs on 27 Aug 2026.</li>
+        <li><b>Mango</b> — ₹2,067/qtl state average on 27 Aug 2026; example current markets include Payakaraopeta and Bangarupalyam.</li>
+        <li><b>Green chilli</b> — ₹3,000/qtl at Palamaner on 27 Aug 2026.</li>
+        <li><b>Dry chilli</b> — ₹25,500/qtl modal at Guntur APMC on 27 Aug 2026.</li>
+        <li><b>Onion</b> — ₹3,244.5/qtl AP average on 27 Aug 2026; Kurnool at ₹3,689/qtl in the cited snapshot.</li>
+        <li><b>Turmeric</b> — ₹12,683/qtl statewide summary on 26 Aug 2026, but the source warns of extreme outliers; production should use validation/anomaly handling.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section"><h3>How to interpret our scores</h3></div>
+  <div class="card">
+    <p class="small" style="line-height:1.6;margin-top:0"><b>External observation:</b> directly copied from the cited market snapshot with its date. <b>Prototype calculation:</b> transport, fee and demand scores generated by our demo engine so the end-to-end concept can be shown. <b>Production AI:</b> should replace these assumptions with validated live feeds, route data, historical time series, buyer demand and trained models.</p>
+  </div>
+</section>
+
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+/* =========================
+   VERIFIED / SOURCE-ALIGNED SNAPSHOTS
+   Values are ₹/kg. Dates shown in sources panel.
+   ========================= */
+const cropCatalog=[
+ {id:'paddy',name:'Paddy (Common)',icon:'🌾',type:'cereal',peri:'low',stateAvg:24.67,sourceDate:'28 Aug 2026',source:'Mandi Bhav India / AGMARKNET snapshot',trend:[23.69,23.75,23.9,24.1,24.35,24.5,24.67]},
+ {id:'groundnut',name:'Groundnut',icon:'🥜',type:'oilseed',peri:'low',stateAvg:72.36,sourceDate:'27 Aug 2026',source:'MandiPulse / data.gov.in snapshot',trend:[73.2,72.8,73.4,72.9,72.7,72.5,72.36]},
+ {id:'cotton',name:'Cotton',icon:'🧵',type:'commercial',peri:'low',stateAvg:81.47,sourceDate:'27 Aug 2026',source:'MandiPulse / data.gov.in snapshot',trend:[80.1,80.7,81.2,81.4,81.8,81.3,81.47]},
+ {id:'maize',name:'Maize',icon:'🌽',type:'cereal',peri:'low',stateAvg:26.05,sourceDate:'27 Aug 2026',source:'ACrop / AGMARKNET snapshot',trend:[24.9,25.1,25.0,25.3,25.8,26.2,26.05]},
+ {id:'mango',name:'Mango',icon:'🥭',type:'fruit',peri:'high',stateAvg:20.67,sourceDate:'27 Aug 2026',source:'Mandi Bhav India / AGMARKNET snapshot',trend:[24.33,23.8,22.9,22.1,21.4,20.9,20.67]},
+ {id:'greenchilli',name:'Green Chilli',icon:'🌶️',type:'vegetable',peri:'high',stateAvg:30.0,sourceDate:'27 Aug 2026',source:'MandiPulse / data.gov.in snapshot',trend:[34,33,32,31,30.5,30.2,30]},
+ {id:'drychilli',name:'Dry Chilli',icon:'🌶️',type:'spice',peri:'medium',stateAvg:255,sourceDate:'27 Aug 2026',source:'Guntur APMC / AGMARKNET snapshot',trend:[238,245,242,250,258,260,255]},
+ {id:'onion',name:'Onion',icon:'🧅',type:'vegetable',peri:'medium',stateAvg:32.45,sourceDate:'27 Aug 2026',source:'CommodityRateToday / AGMARKNET snapshot',trend:[31.2,31.6,31.0,32.1,32.8,32.0,32.45]},
+ {id:'turmeric',name:'Turmeric',icon:'🟡',type:'spice',peri:'low',stateAvg:126.83,sourceDate:'26 Aug 2026',source:'Mandi Bhav India / AGMARKNET snapshot',trend:[118,120,121,123,125,127,126.83]}
+];
+const cropById=Object.fromEntries(cropCatalog.map(c=>[c.id,c]));
+const cropAlias={rice:'paddy',paddy:'paddy',groundnut:'groundnut',peanut:'groundnut',cotton:'cotton',maize:'maize',mango:'mango',greenchilli:'greenchilli','green chilli':'greenchilli','green chili':'greenchilli','drychilli':'drychilli','dry chilli':'drychilli',onion:'onion',turmeric:'turmeric'};
+
+/* Current AP administrative set: 28 */
+const districts=[
+ ['alluri','Alluri Sitharama Raju','North Coastal',['paddy','groundnut','turmeric']],
+ ['anakapalli','Anakapalli','North Coastal',['paddy','cotton','maize']],
+ ['visakhapatnam','Visakhapatnam','North Coastal',['paddy','mango']],
+ ['vizianagaram','Vizianagaram','North Coastal',['paddy','groundnut','cotton','maize']],
+ ['srikakulam','Srikakulam','North Coastal',['paddy','groundnut','maize']],
+ ['manyam','Parvathipuram Manyam','North Coastal',['paddy','groundnut','maize']],
+ ['kakinada','Kakinada','Central Coastal',['paddy','banana','mango']],
+ ['eastgodavari','East Godavari','Central Coastal',['paddy','banana','mango','turmeric']],
+ ['konaseema','Dr.B.R.Ambedkar Konaseema','Central Coastal',['paddy','banana','mango']],
+ ['westgodavari','West Godavari','Central Coastal',['paddy','banana','cotton']],
+ ['eluru','Eluru','Central Coastal',['paddy','cotton','maize']],
+ ['krishna','Krishna','Central Coastal',['paddy','cotton','maize','chilli']],
+ ['ntr','NTR','Central Coastal',['paddy','maize','drychilli','turmeric']],
+ ['guntur','Guntur','Central Coastal',['drychilli','cotton','maize']],
+ ['bapatla','Bapatla','Central Coastal',['paddy','cotton','chilli']],
+ ['palnadu','Palnadu','Central Coastal',['cotton','drychilli','paddy','turmeric']],
+ ['prakasam','Prakasam','South Coastal',['cotton','drychilli','paddy','mango']],
+ ['nellore','Sri Potti Sriramulu Nellore','South Coastal',['paddy','groundnut','mango']],
+ ['kurnool','Kurnool','Rayalaseema',['groundnut','cotton','drychilli','onion','maize']],
+ ['nandyal','Nandyal','Rayalaseema',['groundnut','cotton','paddy','maize']],
+ ['anantapuramu','Ananthapuramu','Rayalaseema',['groundnut','cotton','maize']],
+ ['srisathyasai','Sri Sathya Sai','Rayalaseema',['groundnut','cotton','mango']],
+ ['kadapa','YSR Kadapa','Rayalaseema',['groundnut','paddy','cotton','turmeric','mango','onion']],
+ ['annamayya','Annamayya','Rayalaseema',['groundnut','mango','turmeric']],
+ ['chittoor','Chittoor','Rayalaseema',['mango','paddy','groundnut']],
+ ['tirupati','Tirupati','Rayalaseema',['mango','groundnut','paddy']],
+ ['markapuram','Markapuram','Rayalaseema',['paddy','cotton','turmeric','drychilli']],
+ ['polavaram','Polavaram','North Coastal',['paddy','mango','maize']]
+];
+const districtById=Object.fromEntries(districts.map(d=>[d[0],{id:d[0],name:d[1],region:d[2],crops:d[3]}]));
+
+/* Representative market nodes + illustrative route distances.
+   Prices are source-anchored where current observations exist; otherwise derived for demo ranking. */
+const marketNodes=[
+ {id:'gnt',name:'Guntur', region:'Central Coastal'},
+ {id:'vja',name:'Vijayawada',region:'Central Coastal'},
+ {id:'vskp',name:'Visakhapatnam',region:'North Coastal'},
+ {id:'tpt',name:'Tirupati',region:'Rayalaseema'},
+ {id:'knl',name:'Kurnool',region:'Rayalaseema'},
+ {id:'nandyal',name:'Nandyal',region:'Rayalaseema'},
+ {id:'bpt',name:'Bapatla',region:'Central Coastal'},
+ {id:'eluru',name:'Eluru',region:'Central Coastal'}
+];
+const sourceMarketPrices={
+ paddy:{gnt:25.5,vja:23.2,vskp:24.0,tpt:19.5,knl:30.0,nandyal:24.0,bpt:24.5,eluru:24.4},
+ groundnut:{gnt:52.61,vja:50.47,vskp:62.0,tpt:65.0,knl:85.99,nandyal:76.0,bpt:82.5,eluru:55.0},
+ cotton:{gnt:83.71,vja:67.36,vskp:70.0,tpt:66.12,knl:89.0,nandyal:75.0,bpt:78.0,eluru:82.0},
+ maize:{gnt:26.9,vja:23.6,vskp:24.8,tpt:24.5,knl:19.7,nandyal:21.0,bpt:25.0,eluru:24.0},
+ mango:{gnt:20.0,vja:22.0,vskp:24.0,tpt:11.5,knl:22.0,nandyal:21.0,bpt:20.0,eluru:19.0},
+ greenchilli:{gnt:32.0,vja:31.0,vskp:29.0,tpt:28.0,knl:35.0,nandyal:31.0,bpt:30.0,eluru:29.0},
+ drychilli:{gnt:255,vja:220,vskp:190,tpt:180,knl:88.99,nandyal:205,bpt:230,eluru:210},
+ onion:{gnt:33.0,vja:31.0,vskp:30.0,tpt:29.0,knl:36.89,nandyal:34.0,bpt:32.0,eluru:31.0},
+ turmeric:{gnt:122,vja:125,vskp:120,tpt:120,knl:135,nandyal:128,bpt:122,eluru:125}
+};
+const distanceByDistrictRegion={'North Coastal':{gnt:360,vja:300,vskp:60,tpt:650,knl:620,nandyal:560,bpt:420,eluru:320},'Central Coastal':{gnt:70,vja:80,vskp:300,tpt:420,knl:430,nandyal:390,bpt:90,eluru:170},'South Coastal':{gnt:150,vja:180,vskp:420,tpt:220,knl:330,nandyal:280,bpt:170,eluru:260},'Rayalaseema':{gnt:280,vja:300,vskp:620,tpt:150,knl:60,nandyal:95,bpt:330,eluru:420}};
+
+const buyers=[
+ {id:'b1',name:'Guntur Chilli & Cotton Exporters Guild',crop:'drychilli',minQty:1000,grade:'A',place:'Guntur',market:'gnt',premium:1.03,verified:true,rating:4.7,demandQty:5000,deliveryDays:4,trust:95,payment:98,disputes:1,rejections:2},
+ {id:'b2',name:'Krishna-Godavari Rice Processors',crop:'paddy',minQty:3000,grade:'B',place:'Vijayawada',market:'vja',premium:1.02,verified:true,rating:4.5},
+ {id:'b3',name:'Rayalaseema Groundnut Traders Co-op',crop:'groundnut',minQty:800,grade:'B',place:'Kurnool',market:'knl',premium:1.03,verified:true,rating:4.6,demandQty:5000,deliveryDays:5,trust:94,payment:96,disputes:1,rejections:3},
+ {id:'b4',name:'Chittoor Mango Export & Processing Hub',crop:'mango',minQty:500,grade:'A',place:'Tirupati',market:'tpt',premium:1.05,verified:true,rating:4.8,demandQty:3500,deliveryDays:2,trust:97,payment:98,disputes:0,rejections:2},
+ {id:'b5',name:'Andhra Cotton Aggregation Network',crop:'cotton',minQty:1200,grade:'B',place:'Guntur',market:'gnt',premium:1.02,verified:true,rating:4.3},
+ {id:'b6',name:'Coastal Maize Feed Processors',crop:'maize',minQty:2500,grade:'B',place:'Vijayawada',market:'vja',premium:1.02,verified:true,rating:4.4},
+ {id:'b7',name:'AP Onion Trade Collective',crop:'onion',minQty:1500,grade:'B',place:'Kurnool',market:'knl',premium:1.02,verified:true,rating:4.2},
+ {id:'b8',name:'Uttarandhra AgriConnect',crop:'paddy',minQty:600,grade:'C',place:'Visakhapatnam',market:'vskp',premium:1.00,verified:false,rating:3.9}
+];
+buyers.forEach((b,i)=>{b.demandQty=b.demandQty||Math.max(b.minQty*2,2500);b.deliveryDays=b.deliveryDays||((i%5)+2);b.trust=b.trust||Math.round(82+b.rating*2.5);b.payment=b.payment||Math.round(80+b.rating*3);b.disputes=b.disputes??(i%3);b.rejections=b.rejections??((i+1)%4);});
+
+const farmerLots=[
+ {id:'AL-001',farmer:'K. Rama Rao',district:'guntur',crop:'drychilli',qty:1200,grade:'A'},
+ {id:'AL-002',farmer:'P. Lakshmi',district:'eastgodavari',crop:'mango',qty:700,grade:'B'},
+ {id:'AL-003',farmer:'S. Venkatesh',district:'kurnool',crop:'groundnut',qty:2200,grade:'B'},
+ {id:'AL-004',farmer:'M. Anjali',district:'ntr',crop:'paddy',qty:3000,grade:'A'},
+ {id:'AL-005',farmer:'D. Suresh',district:'chittoor',crop:'mango',qty:450,grade:'A'},
+ {id:'AL-006',farmer:'B. Ramesh',district:'konaseema',crop:'paddy',qty:4000,grade:'B'},
+ {id:'AL-007',farmer:'T. Naga Raju',district:'anantapuramu',crop:'groundnut',qty:1500,grade:'A'},
+ {id:'AL-008',farmer:'G. Padma',district:'krishna',crop:'paddy',qty:2500,grade:'B'},
+ {id:'AL-009',farmer:'V. Chandra',district:'prakasam',crop:'cotton',qty:1800,grade:'B'},
+ {id:'AL-010',farmer:'N. Sarala',district:'kadapa',crop:'turmeric',qty:1000,grade:'A'},
+ {id:'AL-011',farmer:'A. Ravi',district:'bapatla',crop:'cotton',qty:1400,grade:'B'},
+ {id:'AL-012',farmer:'C. Haritha',district:'nandyal',crop:'groundnut',qty:1300,grade:'B'}
+];
+
+const qualityMult={A:1,B:.93,C:.84};
+const qualityRank={A:3,B:2,C:1};
+const MANDI_FEE_PCT=.015, HANDLING=.35, BUYER_FEE=.25, TR_RATE=2.4;
+
+function cropName(id){return cropById[id]?.name||id}
+function km(did,mid){const d=districtById[did];return Math.max(8, (distanceByDistrictRegion[d.region]?.[mid]||350));}
+function marketCalc(cropId,marketId,districtId,qty,grade){
+ const quoted=sourceMarketPrices[cropId][marketId] ?? cropById[cropId].stateAvg;
+ const adj=quoted*qualityMult[grade];
+ const dist=km(districtId,marketId);
+ const transport=(TR_RATE*dist)/100;
+ const fee=adj*MANDI_FEE_PCT;
+ const handling=HANDLING;
+ const net=adj-transport-fee-handling;
+ return {quoted,adj,dist,transport,fee,handling,net,total:net*qty};
+}
+function demandSignal(cropId,marketId){
+ const base={gnt:92,vja:87,vskp:81,tpt:80,knl:91,nandyal:86,bpt:84,eluru:83}[marketId]||82;
+ const trend=cropById[cropId].trend;
+ const t=((trend[6]-trend[0])/trend[0])*10;
+ return Math.max(55,Math.min(98,Math.round(base+t)));
+}
+function rankMarkets(cropId,districtId,qty,grade){
+ return marketNodes.map(m=>({...m,...marketCalc(cropId,m.id,districtId,qty,grade),demand:demandSignal(cropId,m.id)})).sort((a,b)=>b.net-a.net);
+}
+function saleWindow(cropId){
+ const c=cropById[cropId], t=c.trend, pct=((t[6]-t[0])/t[0])*100;
+ if(c.peri==='high'){
+   if(pct<0) return {verdict:'SELL NOW',cls:'sell-now',reason:`Price trend is down ${Math.abs(pct).toFixed(1)}% and ${c.name.toLowerCase()} is highly perishable. Waiting increases spoilage risk.`,conf:'High'};
+   return {verdict:'SELL WITHIN 1–2 DAYS',cls:'wait',reason:`The short-term trend is ${pct>=0?'+':''}${pct.toFixed(1)}%. Because the crop is highly perishable, only a very short wait should be considered.`,conf:'Medium'};
+ }
+ if(c.peri==='medium'){
+   if(pct>4) return {verdict:'CONSIDER A SHORT WAIT',cls:'wait',reason:`The recent trend is up ${pct.toFixed(1)}%. A short wait may help, but only if storage and spoilage costs stay low.`,conf:'Medium'};
+   return {verdict:'SELL NOW / LOW URGENCY',cls:'',reason:`The recent trend is roughly flat (${pct>=0?'+':''}${pct.toFixed(1)}%). There is no strong signal to delay the sale.`,conf:'Medium'};
+ }
+ if(pct>3) return {verdict:'CONSIDER WAITING 5–7 DAYS',cls:'wait',reason:`The crop stores relatively well and the trend is up ${pct.toFixed(1)}%. A short hold may improve realization if storage cost is manageable.`,conf:'Medium'};
+ return {verdict:'SELL NOW OR HOLD — LOW URGENCY',cls:'',reason:`The recent trend is ${pct>=0?'+':''}${pct.toFixed(1)}%. For a storable crop, timing is not urgently unfavourable.`,conf:'Medium'};
+}
+function matchBuyers(cropId,districtId,qty,grade,bestNet){
+ return buyers.filter(b=>b.crop===cropId).map(b=>{
+   const offer=sourceMarketPrices[cropId][b.market]*b.premium;
+   const buyerNet=offer*qualityMult[grade]-BUYER_FEE;
+   const distance=km(districtId,b.market);
+   const qtyPts=qty>=b.minQty?25:Math.max(5,25*(qty/b.minQty));
+   const qualPts=qualityRank[grade]>=qualityRank[b.grade]?20:12;
+   const pricePts=Math.max(5,Math.min(25,18+(buyerNet-bestNet)*1.2));
+   const distancePts=Math.max(5,15-distance/45);
+   const reliabilityPts=Math.max(4,Math.min(15,b.trust/100*15));
+   const score=Math.round(qtyPts+qualPts+pricePts+distancePts+reliabilityPts);
+   return {...b,offer,buyerNet,distance,matchScore:Math.max(1,Math.min(100,score)),fpo:qty<b.minQty,needsFPO:qty<b.minQty,
+     scoreParts:{price:Math.round(pricePts),qty:Math.round(qtyPts),quality:Math.round(qualPts),distance:Math.round(distancePts),reliability:Math.round(reliabilityPts)}};
+ }).sort((a,b)=>b.matchScore-a.matchScore);
+}
+function riskAdjustedSaleWindow(cropId,reason,storageAvailable,storageCost){
+ const c=cropById[cropId], t=c.trend, pct=((t[6]-t[0])/t[0])*100;
+ const waitDays=c.peri==='high'?2:c.peri==='medium'?3:5;
+ const projectedGain=Math.max(-2.5,Math.min(3.5,(pct/7)*waitDays))*0.65;
+ const storage=storageAvailable?storageCost*waitDays:3.0;
+ const spoilage=(c.peri==='high'?0.55:c.peri==='medium'?0.22:0.08)*waitDays;
+ const uncertainty=Math.max(.20,Math.abs(projectedGain)*.25+.15);
+ const liquidity=(reason==='urgent'||reason==='loan')?1.25:0;
+ const benefit=projectedGain-storage-spoilage-uncertainty-liquidity;
+ let verdict=benefit>0.35?`WAIT ${waitDays} DAYS`:'SELL NOW';
+ if((reason==='urgent'||reason==='loan') && storageAvailable) verdict='PARTIAL SALE';
+ return {verdict,waitDays,projectedGain,storage,spoilage,uncertainty,liquidity,benefit,pct};
+}
+function optimalSplit(qty,reason,storageAvailable,risk){
+ if(!storageAvailable) return {sell:qty,store:0,aggregate:0};
+ if(reason==='urgent'||reason==='loan') return {sell:Math.round(qty*.4),store:Math.round(qty*.6),aggregate:0};
+ if(risk.benefit>0.35) return {sell:Math.round(qty*.25),store:Math.round(qty*.75),aggregate:0};
+ return {sell:Math.round(qty*.75),store:Math.round(qty*.25),aggregate:0};
+}
+
+
+/* ========================= NAV ========================= */
+const titles={
+ home:['Overview','Andhra Pradesh Market Console'],
+ sell:['Decision support','Sell My Crop'],
+ market:['Data analytics','Market Intelligence'],
+ buyer:['Buyer side','Buyer Dashboard'],
+ transactions:['Deal flow','Transactions'],
+ fpo:['Aggregation','FPO Group Lots'],
+ protection:['Safety layer','Protection Center'],
+ advisor:['Conversational AI','AI Advisor'],
+ explore:['State explorer','Explore Andhra Pradesh'],
+ sources:['Evidence','Data Sources']
+};
+function goto(v){
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ document.getElementById('view-'+v).classList.add('active');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ document.getElementById('eyebrow').textContent=titles[v][0];
+ document.getElementById('title').textContent=titles[v][1];
+ if(v==='market') updateMarketIntel();
+ if(v==='buyer') updateBuyer();
+ if(v==='transactions') renderTransactions();
+ if(v==='fpo') renderFPO();
+}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('.navbtn');if(b)goto(b.dataset.view)});
+document.querySelectorAll('[data-goto]').forEach(x=>x.addEventListener('click',()=>goto(x.dataset.goto)));
+
+/* ========================= HOME ========================= */
+function renderHome(){
+ const verified=8, highVol=cropCatalog.filter(c=>{const p=((c.trend[6]-c.trend[0])/c.trend[0])*100;return Math.abs(p)>4}).length;
+ document.getElementById('homeKpis').innerHTML=[
+  ['28','Current AP districts'],
+  ['8','Core crops monitored'],
+  ['19','Groundnut mandis in latest statewide snapshot'],
+  ['30','Maize APMCs in latest snapshot']
+ ].map(x=>`<div class="kpi"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');
+ document.getElementById('cropCards').innerHTML=cropCatalog.slice(0,8).map(c=>{
+   const pct=((c.trend[6]-c.trend[0])/c.trend[0])*100;
+   return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${c.icon} ${c.name}</b><span class="tag ${pct>=0?'green':'red'}">${pct>=0?'+':''}${pct.toFixed(1)}% / 7d</span></div>
+    <div class="price" style="margin-top:8px">${fmt(c.stateAvg)}<span class="small muted"> / kg avg snapshot</span></div>
+    <div class="small muted">${c.sourceDate} · ${c.source}</div>
+    <div class="bar" style="margin-top:9px"><span style="width:${Math.min(100,55+Math.abs(pct)*5)}%"></span></div></div>`;
+ }).join('');
+}
+function fmt(n){return '₹'+Number(n).toFixed(2)}
+renderHome();
+
+/* ========================= SELL ========================= */
+const selDistrict=document.getElementById('selDistrict'), selCrop=document.getElementById('selCrop');
+districts.slice().sort((a,b)=>a[1].localeCompare(b[1])).forEach(d=>{const o=document.createElement('option');o.value=d[0];o.textContent=`${d[1]} · ${d[2]}`;selDistrict.appendChild(o)});
+cropCatalog.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=`${c.icon} ${c.name}`;selCrop.appendChild(o)});
+selDistrict.value='kurnool'; selCrop.value='groundnut';
+selDistrict.addEventListener('change',()=>{const d=districtById[selDistrict.value];document.querySelector('#view-sell .info').innerHTML=`<b>Major crop signals for ${d.name}:</b> ${d.crops.map(x=>cropName(x)).join(', ')}. Choose one of these where possible.`});
+function analyzeSell(){
+ const d=selDistrict.value,c=selCrop.value,q=Math.max(10,Number(document.getElementById('selQty').value)||10),g=document.getElementById('selGrade').value;
+ const reason=document.getElementById('selReason').value, storageAvailable=document.getElementById('selStorage').value==='yes';
+ const storageCost=Math.max(0,Number(document.getElementById('selStorageCost').value)||0), moisture=Number(document.getElementById('selMoisture').value)||0, minPrice=Number(document.getElementById('selMinPrice').value)||0;
+ const ranked=rankMarkets(c,d,q,g),best=ranked[0],second=ranked[1],matches=matchBuyers(c,d,q,g,best.net),bestBuyer=matches[0]||null;
+ const risk=riskAdjustedSaleWindow(c,reason,storageAvailable,storageCost), split=optimalSplit(q,reason,storageAvailable,risk);
+ const lotId=`AL-${d.slice(0,3).toUpperCase()}-2026-${String(Math.floor(10000+q*7)%99999).padStart(5,'0')}`;
+ document.getElementById('sellResults').style.display='block';
+
+ document.getElementById('salePassport').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><div class="eyebrow">Farmer Sale Passport</div><div class="passport-id">${lotId}</div><div class="small muted">Shareable digital lot profile for verified buyers</div></div><span class="tag green">READY FOR MATCHING</span></div><div class="passport-grid"><div class="passport-cell"><small>Crop</small><b>${cropName(c)}</b></div><div class="passport-cell"><small>Quantity</small><b>${q.toLocaleString('en-IN')} kg</b></div><div class="passport-cell"><small>District</small><b>${districtById[d].name}</b></div><div class="passport-cell"><small>Quality</small><b>Grade ${g}</b></div><div class="passport-cell"><small>Moisture</small><b>${moisture.toFixed(1)}%</b></div><div class="passport-cell"><small>Availability</small><b>${document.getElementById('selWindow').value}</b></div><div class="passport-cell"><small>Minimum price</small><b>${fmt(minPrice)}/kg</b></div><div class="passport-cell"><small>Quality evidence</small><b>Photo + certificate demo</b></div></div>`;
+
+ const improvement=second?Math.max(0,best.net-second.net):0;
+ const strategyAction=split.store>0?`Sell ${split.sell.toLocaleString('en-IN')} kg now + store ${split.store.toLocaleString('en-IN')} kg`:`Sell the full ${q.toLocaleString('en-IN')} kg now`;
+ const sharedPossible=q<((bestBuyer&&bestBuyer.demandQty)||5000);
+ document.getElementById('optimalStrategy').innerHTML=`<div class="eyebrow">One answer to the farmer's real question</div><div class="strategy-title">${strategyAction}</div><div class="small muted">Target <b>${bestBuyer?bestBuyer.name:'best verified buyer network'}</b> in <b>${best.name}</b>. ${sharedPossible?'Use an FPO/shared transport option for the retained or aggregated quantity.':'Use direct optimized transport for this lot.'}</div><div class="strategy-grid"><div class="strategy-item"><div class="eyebrow">WHERE</div><div class="value">${best.name}</div><div class="small muted">${fmt(best.net)}/kg expected net</div></div><div class="strategy-item"><div class="eyebrow">WHEN</div><div class="value">${risk.verdict}</div><div class="small muted">Risk-adjusted benefit ${risk.benefit>=0?'+':''}${fmt(risk.benefit)}/kg</div></div><div class="strategy-item"><div class="eyebrow">TO WHOM</div><div class="value">${bestBuyer?bestBuyer.name:'Buyer network'}</div><div class="small muted">${bestBuyer?bestBuyer.matchScore+'% match · trust '+bestBuyer.trust+'/100':'No crop-specific demo buyer'}</div></div><div class="strategy-item"><div class="eyebrow">HOW MUCH</div><div class="value">${split.sell.toLocaleString('en-IN')} now / ${split.store.toLocaleString('en-IN')} hold</div><div class="small muted">Liquidity + price-risk balance</div></div><div class="strategy-item"><div class="eyebrow">HOW</div><div class="value">${sharedPossible?'Shared/FPO logistics':'Direct logistics'}</div><div class="small muted">Route: ${districtById[d].name} → ${best.name}</div></div><div class="strategy-item"><div class="eyebrow">VALUE ADVANTAGE</div><div class="value">+${fmt(improvement)}/kg</div><div class="small muted">vs next-best market option</div></div></div>`;
+
+ document.getElementById('rankTable').innerHTML=`<thead><tr><th>Rank</th><th>Market</th><th>Market price</th><th>Distance</th><th>Transport</th><th>Fee</th><th>Handling</th><th>Expected net/kg</th><th>Lot net</th><th>Demand</th></tr></thead><tbody>${ranked.map((r,i)=>`<tr class="${i===0?'best':''}"><td>${i+1}</td><td><b>${r.name}</b>${i===0?'<span class="tag green" style="margin-left:5px">BEST</span>':''}</td><td>${fmt(r.quoted)}</td><td>${r.dist} km</td><td>${fmt(r.transport)}</td><td>${fmt(r.fee)}</td><td>${fmt(r.handling)}</td><td><b>${fmt(r.net)}</b></td><td><b>${fmt(r.total)}</b></td><td><span class="heat"><span class="heat-dot ${r.demand>=90?'heat-high':r.demand>=80?'heat-med':'heat-low'}"></span>${r.demand}/100</span></td></tr>`).join('')}</tbody>`;
+ document.getElementById('receipt').innerHTML=`<div class="eyebrow">Risk-aware net realization</div><h3 style="margin:6px 0">${best.name}</h3><div class="subrow"><span>Quoted market price</span><b>${fmt(best.quoted)}/kg</b></div><div class="subrow"><span>Quality adjustment</span><b>${fmt(best.adj)}/kg</b></div><div class="subrow"><span>Transport</span><b>− ${fmt(best.transport)}/kg</b></div><div class="subrow"><span>Market fee</span><b>− ${fmt(best.fee)}/kg</b></div><div class="subrow"><span>Handling</span><b>− ${fmt(best.handling)}/kg</b></div><div style="border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between"><b>Expected net now</b><b class="green">${fmt(best.net)}/kg</b></div><div class="info success" style="margin-top:10px">Expected additional realization vs next-best option: <b>+${fmt(improvement)}/kg</b></div>`;
+ document.getElementById('bestWhy').textContent=`${best.name} maximizes farmer-specific net realization`;
+ document.getElementById('bestWhyBody').textContent=`Ranking combines quoted price, quality adjustment, route transport, market costs and demand. It does not assume the highest headline price is automatically best.`;
+ document.getElementById('demandTag').textContent=best.demand>=90?'HIGH':best.demand>=80?'MEDIUM':'LOW'; document.getElementById('demandBar').style.width=best.demand+'%';
+
+ document.getElementById('saleBox').innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="eyebrow">AI Sale Window</div><h3 style="margin:4px 0;color:var(--ink)">${risk.verdict}</h3><div class="small muted">Reason for sale: ${reason.replace('urgent','urgent cash need').replace('loan','loan repayment').replace('nostorage','storage unavailable').replace('bestprice','best price available')}</div></div><span class="tag ${risk.benefit>0?'green':'red'}">RISK-ADJUSTED</span></div><div class="risk-grid"><div class="risk-box"><small>Potential gain</small><b>${risk.projectedGain>=0?'+':''}${fmt(risk.projectedGain)}</b></div><div class="risk-box"><small>Storage</small><b>−${fmt(risk.storage)}</b></div><div class="risk-box"><small>Spoilage</small><b>−${fmt(risk.spoilage)}</b></div><div class="risk-box"><small>Uncertainty</small><b>−${fmt(risk.uncertainty)}</b></div><div class="risk-box"><small>Liquidity penalty</small><b>−${fmt(risk.liquidity)}</b></div></div><div class="info ${risk.benefit>0?'success':'warn'}" style="margin-top:10px"><b>Net benefit of waiting: ${risk.benefit>=0?'+':''}${fmt(risk.benefit)}/kg.</b> ${risk.verdict==='PARTIAL SALE'?'Because cash is needed, the system avoids an all-or-nothing answer and recommends a split sale.':risk.benefit>0?'Waiting has positive risk-adjusted value under the prototype assumptions.':'Selling now is safer after storage, spoilage, uncertainty and liquidity costs.'}</div></div>`;
+
+ document.getElementById('sellBuyers').innerHTML=matches.length?matches.slice(0,3).map(b=>`<div class="card"><div class="buyer"><div class="buyer-left"><div class="company">${b.name.split(' ').slice(0,2).map(x=>x[0]).join('')}</div><div><b>${b.name}</b><div class="small muted">Wants ${b.demandQty.toLocaleString('en-IN')} kg · Grade ${b.grade} · delivery ≤ ${b.deliveryDays} days</div><div class="small">Indicative offer: <b>${fmt(b.buyerNet)}/kg</b> · <span class="heat"><span class="heat-dot heat-high"></span>Live demo demand</span></div></div></div><div style="text-align:right"><div class="score">${b.matchScore}%</div><div class="small muted">match</div></div></div></div>`).join(''):`<div class="empty">No buyer profile in the demo dataset for this crop.</div>`;
+
+ if(bestBuyer){
+  const sp=bestBuyer.scoreParts;
+  document.getElementById('buyerScoreExplain').innerHTML=`<div class="eyebrow">Buyer Match Score — ${bestBuyer.matchScore}/100</div><h3 style="margin:5px 0">Why this buyer?</h3><div class="tablewrap"><table class="score-table"><thead><tr><th>Factor</th><th>Points</th></tr></thead><tbody><tr><td>Price offered</td><td>${sp.price}/25</td></tr><tr><td>Quantity compatibility</td><td>${sp.qty}/25</td></tr><tr><td>Quality requirement</td><td>${sp.quality}/20</td></tr><tr><td>Distance</td><td>${sp.distance}/15</td></tr><tr><td>Buyer reliability</td><td>${sp.reliability}/15</td></tr></tbody></table></div>`;
+  document.getElementById('buyerTrustProfile').innerHTML=`<div class="eyebrow">Buyer Trust Profile</div><h3 style="margin:5px 0">${bestBuyer.name}</h3><div class="score">${bestBuyer.trust}/100</div><div class="trust-list"><div class="trust-check">✓ Identity verified</div><div class="trust-check">✓ GST/business verified</div><div class="trust-check">✓ Payment reliability ${bestBuyer.payment}%</div><div class="trust-check">✓ Previous transactions</div><div class="trust-check">✓ Disputes: ${bestBuyer.disputes}</div><div class="trust-check">✓ Quality rejections: ${bestBuyer.rejections}</div></div>`;
+ } else {document.getElementById('buyerScoreExplain').innerHTML='No crop-specific buyer profile.';document.getElementById('buyerTrustProfile').innerHTML='No trust profile available.';}
+
+ const direct=best.transport, shared=direct*.68, saving=Math.max(0,direct-shared);
+ document.getElementById('logisticsOptimizer').innerHTML=`<div class="eyebrow">Logistics Optimizer</div><h3 style="margin:5px 0">${districtById[d].name} → ${best.name}</h3><div class="subrow"><span>Distance</span><b>${best.dist} km</b></div><div class="subrow"><span>Direct transport</span><b>${fmt(direct)}/kg</b></div><div class="subrow"><span>Shared/FPO transport</span><b>${fmt(shared)}/kg</b></div><div class="info success" style="margin-top:10px">Potential shared-logistics saving: <b>${fmt(saving)}/kg</b> (prototype assumption).</div>`;
+ const target=(bestBuyer&&bestBuyer.demandQty)||10000, gap=Math.max(0,target-q), groupFarmers=Math.max(1,Math.ceil(gap/1800));
+ document.getElementById('fpoSuggestion').innerHTML=`<div class="eyebrow">Join a Group Lot</div><h3 style="margin:5px 0">${gap>0?`Aggregate ${gap.toLocaleString('en-IN')} kg more`:'Your lot already meets the target volume'}</h3><p class="small muted">Target buyer demand: ${target.toLocaleString('en-IN')} kg. Your lot: ${q.toLocaleString('en-IN')} kg.</p><div class="bar"><span style="width:${Math.min(100,q/target*100)}%"></span></div><div class="small" style="margin-top:8px">${gap>0?`Prototype can combine about ${groupFarmers} nearby farmer lots to bridge the gap, standardize quality and lower transport cost.`:'You can still opt into shared transport to reduce logistics cost.'}</div><button class="btn gold" style="margin-top:9px" onclick="goto('fpo')">Open FPO aggregation →</button>`;
+
+ const finalPanel=document.getElementById('finalDecision'); finalPanel.style.display='block';
+ document.getElementById('finalMarketName').textContent=best.name;document.getElementById('finalMarketNet').textContent=`${fmt(best.net)}/kg`;
+ document.getElementById('finalBuyerName').textContent=bestBuyer?bestBuyer.name:'Verified buyer network';document.getElementById('finalBuyerOffer').textContent=bestBuyer?`${fmt(bestBuyer.buyerNet)}/kg`:'—';document.getElementById('finalBuyerMatch').textContent=bestBuyer?`Match ${bestBuyer.matchScore}% · Trust ${bestBuyer.trust}/100`:'No crop-specific demo buyer';
+ document.getElementById('finalMarketWhy').textContent=`Highest expected net after transport and market costs, with ${best.demand}/100 demand signal and +${fmt(improvement)}/kg advantage over the next-best market.`;
+ document.getElementById('finalBuyerWhy').textContent=bestBuyer?`Explainable match uses price, quantity, quality, distance and reliability. Current demo demand is ${bestBuyer.demandQty.toLocaleString('en-IN')} kg with delivery in ${bestBuyer.deliveryDays} days.`:'Production would search the verified buyer network.';
+}
+
+document.getElementById('analyzeBtn').addEventListener('click',analyzeSell);
+analyzeSell();
+
+/* ========================= MARKET INTELLIGENCE ========================= */
+const miCrop=document.getElementById('miCrop'),miDistrict=document.getElementById('miDistrict');
+cropCatalog.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=`${c.icon} ${c.name}`;miCrop.appendChild(o)});
+districts.slice().sort((a,b)=>a[1].localeCompare(b[1])).forEach(d=>{const o=document.createElement('option');o.value=d[0];o.textContent=d[1];miDistrict.appendChild(o)});
+miCrop.value='groundnut';miDistrict.value='kurnool';
+let netChart,trendChart,demandChart;
+function updateMarketIntel(){
+ const c=miCrop.value,d=miDistrict.value,q=Number(document.getElementById('miQty').value)||2000,g=document.getElementById('miGrade').value;
+ const ranked=rankMarkets(c,d,q,g),best=ranked[0],cr=cropById[c];
+ const prices=Object.values(sourceMarketPrices[c]), avg=prices.reduce((a,b)=>a+b,0)/prices.length, spread=((Math.max(...prices)-Math.min(...prices))/Math.min(...prices))*100;
+ document.getElementById('miKpis').innerHTML=[
+  [fmt(cr.stateAvg)+'/kg','Latest AP average snapshot'],
+  ['±'+(spread/2).toFixed(1)+'%','Approx. market spread'],
+  [best.name,'Best prototype net option'],
+  [saleWindow(c).verdict,'Sale-window signal']
+ ].map(x=>`<div class="kpi"><div class="n" style="font-size:21px">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');
+ const insight=`<div class="eyebrow">Analyst readout</div><h3 style="margin:5px 0;color:var(--ink)">${cr.icon} ${cr.name}: ${best.name} is the current prototype leader for ${districtById[d].name}</h3>
+ <p class="small muted">Best quoted market among the prototype nodes: <b>${fmt(best.quoted)}/kg</b>. After the route/fee assumptions, expected net is <b>${fmt(best.net)}/kg</b>. Demand signal is <b>${best.demand}/100</b>. The external source snapshot for this crop is dated <b>${cr.sourceDate}</b>.</p>
+ <div class="info ${spread>35?'warn':'success'}">${spread>35?'High price dispersion detected — quality, variety, arrivals and location matter more than a single statewide average.':'Market dispersion is moderate in the demo snapshot.'}</div>`;
+ document.getElementById('miInsight').innerHTML=insight;
+
+ const labels=marketNodes.map(m=>m.name);
+ if(netChart)netChart.destroy();
+ netChart=new Chart(document.getElementById('netChart'),{type:'bar',data:{labels,datasets:[
+  {label:'Quoted',data:marketNodes.map(m=>sourceMarketPrices[c][m.id]),backgroundColor:'#dbe8f0',borderRadius:4},
+  {label:'Expected net',data:marketNodes.map(m=>marketCalc(c,m.id,d,q,g).net),backgroundColor:'#3f7d4e',borderRadius:4}
+ ]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},scales:{y:{title:{display:true,text:'₹/kg',font:{size:10}}},x:{ticks:{font:{size:9}}}}}});
+ if(trendChart)trendChart.destroy();
+ trendChart=new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:['D-6','D-5','D-4','D-3','D-2','D-1','Latest'],datasets:[{data:cr.trend,borderColor:'#2b4c7e',backgroundColor:'rgba(43,76,126,.08)',fill:true,tension:.35,pointRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'₹/kg',font:{size:10}}},x:{ticks:{font:{size:9}}}}}});
+ const regional= ['North Coastal','Central Coastal','South Coastal','Rayalaseema'].map(region=>{
+    const ds=districts.filter(x=>x[2]===region);
+    const avgDemand=ds.reduce((sum,di)=>sum+Math.max(...marketNodes.map(m=>demandSignal(c,m.id))),0)/ds.length;
+    return Math.round(avgDemand-([0,2,3,1][['North Coastal','Central Coastal','South Coastal','Rayalaseema'].indexOf(region)]));
+ });
+ if(demandChart)demandChart.destroy();
+ demandChart=new Chart(document.getElementById('demandChart'),{type:'bar',data:{labels:['North Coastal','Central Coastal','South Coastal','Rayalaseema'],datasets:[{data:regional,backgroundColor:['#d59b31','#3f7d4e','#2b4c7e','#b54b47'],borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{min:50,max:100,title:{display:true,text:'Signal / 100',font:{size:10}}}}}});
+
+ document.getElementById('miTable').innerHTML=`<thead><tr><th>Market</th><th>Latest quoted</th><th>Source context</th><th>Distance from ${districtById[d].name}</th><th>Prototype net</th><th>Demand signal</th></tr></thead><tbody>${
+  ranked.map((r,i)=>`<tr class="${i===0?'best':''}"><td><b>${r.name}</b></td><td>${fmt(r.quoted)}</td><td>${currentMarketNote(c,r.marketId)}</td><td>${r.dist} km</td><td>${fmt(r.net)}</td><td>${r.demand}/100</td></tr>`).join('')}</tbody>`;
+ const momentum=cropCatalog.map(x=>({x,pct:((x.trend[6]-x.trend[0])/x.trend[0])*100})).sort((a,b)=>b.pct-a.pct);
+ document.getElementById('momentumTable').innerHTML=`<thead><tr><th>Crop</th><th>7-day movement</th><th>Latest AP snapshot</th><th>Perishability</th><th>Prototype interpretation</th></tr></thead><tbody>${
+ momentum.map(o=>`<tr><td>${o.x.icon} <b>${o.x.name}</b></td><td class="${o.pct>=0?'green':'red'}"><b>${o.pct>=0?'+':''}${o.pct.toFixed(1)}%</b></td><td>${fmt(o.x.stateAvg)}/kg</td><td>${o.x.peri}</td><td>${o.pct>4?'Positive momentum — watch supply and buyer demand':o.pct<-4?'Downtrend — avoid delayed sale for perishables':'Stable / mixed — compare net realization'}</td></tr>`).join('')}</tbody>`;
+}
+function currentMarketNote(c,m){
+ if(c==='groundnut'&&m==='knl') return 'Kurnool APMC ₹8,599/qtl · 27 Aug';
+ if(c==='drychilli'&&m==='gnt') return 'Guntur APMC ₹25,500/qtl · 27 Aug';
+ if(c==='paddy'&&m==='bpt') return 'Chirala/Bapatla ₹2,450/qtl · 28 Aug';
+ if(c==='mango'&&m==='tpt') return 'Puttur/Tirupati ₹1,150/qtl · 27 Aug';
+ if(c==='greenchilli'&&m==='tpt') return 'Palamaner ₹3,000/qtl · 27 Aug';
+ if(c==='cotton'&&m==='gnt') return 'Guntur/Pallnadu cluster · current state snapshot';
+ if(c==='maize'&&m==='gnt') return 'Guntur sample market observation · 27 Aug';
+ if(c==='onion'&&m==='knl') return 'Kurnool APMC ₹3,689/qtl · 27 Aug';
+ return 'Prototype market node · linked to statewide snapshot';
+}
+[miCrop,miDistrict,document.getElementById('miGrade'),document.getElementById('miQty')].forEach(x=>x.addEventListener('change',updateMarketIntel));document.getElementById('miQty').addEventListener('input',updateMarketIntel);
+updateMarketIntel();
+
+/* ========================= BUYER DASHBOARD ========================= */
+const bsel=document.getElementById('buyerSelect'),bCrop=document.getElementById('buyerCrop');
+buyers.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.name;bsel.appendChild(o)});
+cropCatalog.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;bCrop.appendChild(o)});
+bsel.value='b1';bCrop.value='drychilli';
+function updateBuyer(){
+ const b=buyers.find(x=>x.id===bsel.value);
+ document.getElementById('buyerProfile').innerHTML=`<div class="buyer"><div><h3 style="margin:0;color:var(--ink)">${b.name} ${b.verified?'<span class="tag green">VERIFIED</span>':''}</h3><div class="small muted">${b.place} · Buyer market: ${marketNodes.find(m=>m.id===b.market)?.name||b.market} · Rating ★ ${b.rating}</div></div><div class="chip">Needs ${b.minQty.toLocaleString('en-IN')} kg · Grade ${b.grade}+</div></div>`;
+}
+function findLots(){
+ const b=buyers.find(x=>x.id===bsel.value), c=bCrop.value,q=Number(document.getElementById('buyerQty').value)||1000,g=document.getElementById('buyerGrade').value;
+ const rows=farmerLots.filter(l=>l.crop===c).map(l=>{
+   const dist=km(l.district,b.market), qty=Math.min(100,Math.round(Math.min(1,l.qty/q)*70+30)), qual=qualityRank[l.grade]>=qualityRank[g]?20:10, prox=Math.max(0,10-dist/80), score=Math.min(100,Math.round(qty+qual+prox));
+   return {...l,dist,score};
+ }).sort((a,b)=>b.score-a.score);
+ document.getElementById('lotsTable').innerHTML=`<thead><tr><th>Lot</th><th>Farmer</th><th>District</th><th>Crop</th><th>Qty</th><th>Grade</th><th>Distance</th><th>Match</th><th>Action</th></tr></thead><tbody>${
+ rows.length?rows.map(l=>`<tr><td><b>${l.id}</b></td><td>${l.farmer}</td><td>${districtById[l.district].name}</td><td>${cropName(l.crop)}</td><td>${l.qty.toLocaleString('en-IN')} kg</td><td>Grade ${l.grade}</td><td>${l.dist} km</td><td><span class="tag ${l.score>85?'green':'gold'}">${l.score}%</span></td><td><button class="btn btn-small primary" onclick="sendOffer('${l.id}')">Send offer</button></td></tr>`).join(''):`<tr><td colspan="9" class="muted">No matching lots in the demo.</td></tr>`}</tbody>`;
+}
+function sendOffer(id){
+ const buyer=buyers.find(x=>x.id===bsel.value);
+ const txnId='TXN-'+(1000+transactions.length+1);
+ transactions.unshift({id:txnId,lotId:id,buyerId:buyer.id,status:'Offer Sent',createdOn:todayStr(),expectedOn:'—',mode:'Truck · to be arranged'});
+ toast('Offer sent to '+id+' — logged as '+txnId+' in Transactions');
+ renderTransactions();
+}
+document.getElementById('findLotsBtn').addEventListener('click',findLots);bsel.addEventListener('change',updateBuyer);bCrop.addEventListener('change',findLots);
+updateBuyer();findLots();
+
+/* ========================= TRANSACTIONS ========================= */
+function todayStr(){return '29 Aug 2026'}
+const transactions=[
+ {id:'TXN-1001',lotId:'AL-001',buyerId:'b1',status:'Completed',createdOn:'14 Aug 2026',expectedOn:'17 Aug 2026',mode:'Truck · Direct pickup'},
+ {id:'TXN-1002',lotId:'AL-004',buyerId:'b2',status:'In Transit',createdOn:'24 Aug 2026',expectedOn:'31 Aug 2026',mode:'Truck · Mill pickup'},
+ {id:'TXN-1003',lotId:'AL-003',buyerId:'b3',status:'Accepted',createdOn:'26 Aug 2026',expectedOn:'02 Sep 2026',mode:'Truck · Aggregator pickup'},
+ {id:'TXN-1004',lotId:'AL-005',buyerId:'b4',status:'Payment Pending',createdOn:'22 Aug 2026',expectedOn:'25 Aug 2026',mode:'Refrigerated van'},
+ {id:'TXN-1005',lotId:'AL-009',buyerId:'b5',status:'Offer Sent',createdOn:'28 Aug 2026',expectedOn:'—',mode:'Truck · to be arranged'},
+ {id:'TXN-1006',lotId:'AL-011',buyerId:'b5',status:'Completed',createdOn:'11 Aug 2026',expectedOn:'14 Aug 2026',mode:'Truck · Direct pickup'}
+];
+const statusMeta={
+ 'Offer Sent':{tag:'blue',step:0},
+ 'Accepted':{tag:'gold',step:1},
+ 'In Transit':{tag:'violet',step:2},
+ 'Payment Pending':{tag:'gold',step:3},
+ 'Completed':{tag:'green',step:4}
+};
+const txnStepLabels=['Offer sent','Accepted','In transit','Payment','Settled'];
+function txnBreakdown(t){
+ const lot=farmerLots.find(l=>l.id===t.lotId), buyer=buyers.find(b=>b.id===t.buyerId);
+ const calc=marketCalc(lot.crop,buyer.market,lot.district,lot.qty,lot.grade);
+ return {lot,buyer,calc};
+}
+const txnCropFilter=document.getElementById('txnCropFilter');
+cropCatalog.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=`${c.icon} ${c.name}`;txnCropFilter.appendChild(o)});
+function renderTransactions(){
+ const sf=document.getElementById('txnStatusFilter').value, cf=txnCropFilter.value;
+ const rows=transactions.map(t=>({t,...txnBreakdown(t)})).filter(r=>(sf==='all'||r.t.status===sf)&&(cf==='all'||r.lot.crop===cf));
+ const totalValue=rows.reduce((s,r)=>s+r.calc.total,0);
+ const completed=transactions.filter(t=>t.status==='Completed').length;
+ const inProgress=transactions.filter(t=>t.status!=='Completed').length;
+ document.getElementById('txnKpis').innerHTML=[
+  [transactions.length,'Total transactions logged'],
+  ['₹'+Math.round(totalValue).toLocaleString('en-IN'),'Combined value of filtered deals'],
+  [completed,'Settled / completed'],
+  [inProgress,'Active — offer to payment']
+ ].map(x=>`<div class="kpi"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');
+ document.getElementById('txnTable').innerHTML=`<thead><tr><th>Txn</th><th>Farmer / Lot</th><th>Buyer</th><th>Crop</th><th>Qty</th><th>Net price/kg</th><th>Total value</th><th>Distance</th><th>Created</th><th>Expected</th><th>Status</th><th></th></tr></thead><tbody>${
+  rows.length?rows.map(r=>`<tr><td><b>${r.t.id}</b></td><td>${r.lot.farmer}<div class="small muted">${r.lot.id} · ${districtById[r.lot.district].name}</div></td><td>${r.buyer.name}${r.buyer.verified?' <span class="tag green">✓</span>':''}</td><td>${cropName(r.lot.crop)}</td><td>${r.lot.qty.toLocaleString('en-IN')} kg</td><td>${fmt(r.calc.net)}</td><td><b>${fmt(r.calc.total)}</b></td><td>${r.calc.dist} km</td><td>${r.t.createdOn}</td><td>${r.t.expectedOn}</td><td><span class="tag ${statusMeta[r.t.status].tag}">${r.t.status.toUpperCase()}</span></td><td><button class="btn" style="padding:6px 9px;font-size:10px" onclick="viewTxn('${r.t.id}')">View</button></td></tr>`).join(''):`<tr><td colspan="12" class="muted">No transactions match this filter.</td></tr>`}</tbody>`;
+}
+function viewTxn(id){
+ const t=transactions.find(x=>x.id===id), {lot,buyer,calc}=txnBreakdown(t), meta=statusMeta[t.status];
+ const panel=document.getElementById('txnDetail');
+ panel.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:10px">
+    <div><div class="eyebrow">Transaction</div><h3 style="margin:4px 0;color:var(--ink)">${t.id} · ${cropName(lot.crop)} · ${lot.qty.toLocaleString('en-IN')} kg</h3><div class="small muted">${lot.farmer} (${lot.id}, ${districtById[lot.district].name}) → ${buyer.name}</div></div>
+    <span class="tag ${meta.tag}">${t.status.toUpperCase()}</span>
+  </div>
+  <div class="txn-steps">${txnStepLabels.map((s,i)=>`<div class="txn-step ${i<=meta.step?'done':''}"><b>${s}</b></div>`).join('')}</div>
+  <div class="grid g2" style="margin-top:8px">
+    <div>
+      <div class="eyebrow">Settlement breakdown</div>
+      <div class="subrow" style="margin-top:8px"><span>Quoted price</span><b>${fmt(calc.quoted)}/kg</b></div>
+      <div class="subrow"><span>Quality-adjusted (Grade ${lot.grade})</span><b>${fmt(calc.adj)}/kg</b></div>
+      <div class="subrow"><span>Transport (${calc.dist} km)</span><b>− ${fmt(calc.transport)}/kg</b></div>
+      <div class="subrow"><span>Mandi fee</span><b>− ${fmt(calc.fee)}/kg</b></div>
+      <div class="subrow"><span>Handling</span><b>− ${fmt(calc.handling)}/kg</b></div>
+      <div style="border-top:1px dashed var(--line);margin-top:9px;padding-top:9px;display:flex;justify-content:space-between"><b>Net price</b><b class="green">${fmt(calc.net)}/kg</b></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px"><span class="small muted">Total for ${lot.qty.toLocaleString('en-IN')} kg</span><b>${fmt(calc.total)}</b></div>
+    </div>
+    <div>
+      <div class="eyebrow">Logistics & buyer</div>
+      <div class="subrow" style="margin-top:8px"><span>Route</span><b>${districtById[lot.district].name} → ${marketNodes.find(m=>m.id===buyer.market)?.name}</b></div>
+      <div class="subrow"><span>Distance</span><b>${calc.dist} km</b></div>
+      <div class="subrow"><span>Transport mode</span><b>${t.mode}</b></div>
+      <div class="subrow"><span>Created</span><b>${t.createdOn}</b></div>
+      <div class="subrow"><span>Expected settlement</span><b>${t.expectedOn}</b></div>
+      <div class="subrow"><span>Buyer rating</span><b>★ ${buyer.rating} ${buyer.verified?'· Verified':'· Unverified'}</b></div>
+      <div class="info ${t.status==='Completed'?'success':'warn'}" style="margin-top:11px">${t.status==='Completed'?'Payment settled and lot delivered — this transaction is closed.':'This transaction is still active. Prototype only — no live payment or logistics integration.'}</div>
+    </div>
+  </div>`;
+ panel.classList.add('open');
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('txnStatusFilter').addEventListener('change',renderTransactions);
+txnCropFilter.addEventListener('change',renderTransactions);
+
+function renderFPO(){
+ const target=10000, lots=[['Farmer A',2000],['Farmer B',1500],['Farmer C',3000],['Farmer D',3500]],total=lots.reduce((a,x)=>a+x[1],0);
+ document.getElementById('fpoKpis').innerHTML=[[lots.length,'Farmers grouped'],[total.toLocaleString('en-IN')+' kg','Combined quantity'],['32%','Prototype logistics saving']].map(x=>`<div class="kpi card"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('');
+ document.getElementById('fpoModule').innerHTML=`<div style="display:flex;justify-content:space-between"><div><div class="eyebrow">Buyer requirement</div><h3 style="margin:4px 0">10,000 kg Groundnut · Grade A/B</h3></div><span class="tag green">100% VOLUME MATCH</span></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Farmer</th><th>Quantity</th><th>Status</th></tr></thead><tbody>${lots.map(x=>`<tr><td>${x[0]}</td><td>${x[1].toLocaleString('en-IN')} kg</td><td><span class="tag green">Included</span></td></tr>`).join('')}</tbody></table></div><div class="info success" style="margin-top:10px"><b>AgriLink result:</b> 4 farmers → 10,000 kg → one standardized digital offer → shared pickup → stronger bargaining power.</div>`;
+}
+function raiseGrievance(){const t=document.getElementById('grievanceType').value;const id='GRV-'+Math.floor(100000+Math.random()*899999);document.getElementById('grievanceResult').innerHTML=`<span class="tag green">TICKET CREATED</span> <b>${id}</b> · ${t}. Evidence and transaction milestones are attached in the prototype.`;toast('Grievance ticket created');}
+renderFPO();
+
+/* ========================= AI ADVISOR ========================= */
+function aiWelcome(){
+ document.getElementById('chat').innerHTML=`<div class="msg ai">Namaste! I am AgriLink AI. Ask me <b>where</b>, <b>when</b>, <b>to whom</b>, <b>how much</b>, <b>how</b>, or about <b>risk</b>.</div>
+ <div class="msg ai">Example: <b>“Best market for groundnut in Kurnool?”</b></div>`;
+}
+aiWelcome();
+function askAI(){
+ const q=document.getElementById('chatInput').value.trim();if(!q)return;
+ const chat=document.getElementById('chat');
+ chat.innerHTML+=`<div class="msg user">${q.replaceAll('<','&lt;')}</div>`;
+ const l=q.toLowerCase();
+ let crop='groundnut';for(const [a,id] of Object.entries(cropAlias)){if(l.includes(a)) {crop=id;break;}}
+ let district='kurnool';for(const d of districts){if(l.includes(d[1].toLowerCase().split(' ')[0].toLowerCase())){district=d[0];break;}}
+ const qn=(q.match(/\d{3,5}/)||[])[0]||'2000';
+ const res=rankMarkets(crop,district,Number(qn),'A')[0], advice=saleWindow(crop), matches=matchBuyers(crop,district,Number(qn),'A',res.net);
+ let ans=`For <b>${cropName(crop)}</b> in <b>${districtById[district].name}</b>, the demo recommends <b>${res.name}</b> with about <b>${fmt(res.net)}/kg expected net realization</b>. Demand signal: <b>${res.demand}/100</b>.`;
+ if(l.includes('when')||l.includes('wait')||l.includes('sell now')) ans+=`<br><br>Sale-window advice: <b>${advice.verdict}</b>. ${advice.reason}`;
+ if(l.includes('who')||l.includes('buyer')) ans+=matches.length?`<br><br>Best buyer match: <b>${matches[0].name}</b> at a ${matches[0].matchScore}% demo match.`:`<br><br>No demo buyer profile was found for this crop.`;
+ chat.innerHTML+=`<div class="msg ai">${ans}<br><span class="small muted">This is a prototype recommendation, not a guaranteed future price.</span></div>`;
+ chat.scrollTop=chat.scrollHeight;document.getElementById('chatInput').value='';
+}
+document.getElementById('chatSend').addEventListener('click',askAI);document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAI()});
+
+/* ========================= EXPLORE ========================= */
+const rg=document.getElementById('districtGrid');
+function renderDistricts(){
+ const s=document.getElementById('districtSearch').value.toLowerCase().trim(),r=document.getElementById('regionFilter').value;
+ const rows=districts.filter(d=>(!s||d[1].toLowerCase().includes(s)||d[3].some(c=>cropName(c).toLowerCase().includes(s)))&&(r==='all'||d[2]===r));
+ rg.innerHTML=rows.map(d=>`<div class="district"><b>${d[1]}</b><div class="small muted">${d[2]}</div><div style="margin-top:5px">${d[3].map(c=>`<span class="crop-chip">${cropById[c]?.icon||''} ${cropName(c)}</span>`).join('')}</div><button class="btn" style="margin-top:8px;padding:6px 9px;font-size:10px" onclick="useDistrict('${d[0]}')">Use in selling demo</button></div>`).join('')||`<div class="muted">No district found.</div>`;
+}
+function useDistrict(id){selDistrict.value=id;selDistrict.dispatchEvent(new Event('change'));goto('sell');}
+document.getElementById('districtSearch').addEventListener('input',renderDistricts);document.getElementById('regionFilter').addEventListener('change',renderDistricts);renderDistricts();
+
+/* toast */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+</script>
+</body>
+</html>
